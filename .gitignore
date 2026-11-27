@@ -1,26 +1,24 @@
 # Python
-backend/venv/
-backend/__pycache__/
-backend/**/*.pyc
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 
-# Environment variables
+# Secrets
+.env
 backend/.env
 
-# Node
-frontend/node_modules/
+# Uploaded resumes (personal data)
+backend/app/uploads/
 
-# Build folders
+# Node
+node_modules/
 dist/
 build/
 
-# OS
+# OS / editor
 .DS_Store
 Thumbs.db
-
-# VS Code
-.vscode/backend/app/uploads/
-backend/.env
-__pycache__/
-*.pyc
-/backend/app/uploads/**
-/backend/app/uploads/
+.vscode/
+backend/data/

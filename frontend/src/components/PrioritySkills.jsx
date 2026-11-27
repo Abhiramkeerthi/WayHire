@@ -1,5 +1,7 @@
 import "../styles/roadmap.css";
 
+import { useCareer } from "../context/careerStore";
+
 import {
   Flame,
   Star,
@@ -8,36 +10,9 @@ import {
 
 function PrioritySkills() {
 
-  // Dummy data for now.
-  // Backend will generate this later.
+  const { analysis } = useCareer();
 
-  const skills = [
-
-    {
-      skill: "Docker",
-      priority: "High",
-      stars: 5,
-    },
-
-    {
-      skill: "REST APIs",
-      priority: "High",
-      stars: 5,
-    },
-
-    {
-      skill: "AWS",
-      priority: "Medium",
-      stars: 4,
-    },
-
-    {
-      skill: "System Design",
-      priority: "Medium",
-      stars: 4,
-    },
-
-  ];
+  const skills = analysis.roadmap.priority_skills;
 
   return (
 
@@ -59,6 +34,12 @@ function PrioritySkills() {
       </p>
 
       <div className="priority-grid">
+
+        {skills.length === 0 && (
+          <p className="empty-note">
+            No skill gaps found - you already cover the core requirements.
+          </p>
+        )}
 
         {
 
@@ -82,6 +63,8 @@ function PrioritySkills() {
                   {item.priority} Priority
 
                 </span>
+
+                {item.reason && <small className="priority-reason">{item.reason}</small>}
 
               </div>
 

@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { useCareer } from "../context/careerStore";
+
 import {
   UploadCloud,
   FileText,
@@ -11,22 +13,32 @@ import {
 function UploadBox() {
   const inputRef = useRef(null);
 
-  const [file, setFile] = useState(null);
+  const { careerData, setCareerData } = useCareer();
+
+  const file = careerData.resume;
+  const setFile = (resume) =>
+    setCareerData((previous) => ({ ...previous, resume }));
+
   const [dragging, setDragging] = useState(false);
+  const [error, setError] = useState("");
 
   const handleFile = (selectedFile) => {
     if (!selectedFile) return;
 
-    if (selectedFile.type !== "application/pdf") {
-      alert("Please upload a PDF file.");
+    if (
+      selectedFile.type !== "application/pdf" &&
+      !selectedFile.name.toLowerCase().endsWith(".pdf")
+    ) {
+      setError("Please upload a PDF file.");
       return;
     }
 
     if (selectedFile.size > 5 * 1024 * 1024) {
-      alert("Maximum file size is 5 MB.");
+      setError("That file is larger than 5 MB. Please choose a smaller PDF.");
       return;
     }
 
+    setError("");
     setFile(selectedFile);
   };
 
@@ -42,7 +54,16 @@ function UploadBox() {
     <>
       <div
         className={`upload-box ${dragging ? "dragging" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-label="Upload your resume as a PDF"
         onClick={() => inputRef.current.click()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current.click();
+          }
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -89,6 +110,12 @@ function UploadBox() {
           }
         />
       </div>
+
+      {error && (
+        <p className="inline-error upload-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {file && (
         <>

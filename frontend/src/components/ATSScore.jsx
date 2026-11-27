@@ -8,11 +8,15 @@ import {
   FilePenLine,
 } from "lucide-react";
 
+import { useCareer } from "../context/careerStore";
+
 import "../styles/ats.css";
 
 function ATSScore() {
 
-  const targetScore = 87;
+  const { analysis } = useCareer();
+
+  const targetScore = analysis.scores.overall;
 
   const [score, setScore] = useState(0);
 
@@ -24,20 +28,26 @@ function ATSScore() {
 
       current++;
 
-      setScore(current);
+      setScore(Math.min(current, targetScore));
 
-      if(current >= targetScore){
+      if (current >= targetScore) {
         clearInterval(timer);
       }
 
-    },18);
+    }, 18);
 
-    return ()=>clearInterval(timer);
+    return () => clearInterval(timer);
 
-  },[]);
+  }, [targetScore]);
 
   const isReady = targetScore >= 80;
   const almostReady = targetScore >= 60 && targetScore < 80;
+
+  const improve = () => {
+    document
+      .getElementById("ai-recommendations")
+      ?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
 
@@ -92,6 +102,10 @@ function ATSScore() {
 
       </div>
 
+      {analysis.summary && (
+        <p className="analysis-summary">{analysis.summary}</p>
+      )}
+
       <h2>Overall Match Score</h2>
 
       <div className="score-circle">
@@ -112,7 +126,7 @@ function ATSScore() {
 
       <div className="score-buttons">
 
-        <button className="improve-btn">
+        <button type="button" className="improve-btn" onClick={improve}>
 
           <FilePenLine size={18}/>
 

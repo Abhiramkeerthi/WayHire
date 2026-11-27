@@ -30,10 +30,10 @@ function Hero() {
           <span>Start Free</span>
         </Link>
 
-        <button className="hero-secondary">
+        <Link to="/help#how-it-works" className="hero-secondary">
           <Play size={18} />
-          <span>Watch Demo</span>
-        </button>
+          <span>How It Works</span>
+        </Link>
 
       </div>
 

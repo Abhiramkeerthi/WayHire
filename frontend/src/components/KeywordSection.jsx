@@ -1,76 +1,81 @@
-import "../styles/ats.css";
-
 import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
 
-function KeywordSection() {
-  const foundKeywords = [
-    "React",
-    "Java",
-    "Python",
-    "SQL",
-    "Git",
-    "Machine Learning",
-  ];
+import { useCareer } from "../context/careerStore";
 
-  const missingKeywords = [
-    "Docker",
-    "REST APIs",
-    "CI/CD",
-    "AWS",
-    "Unit Testing",
-    "Microservices",
-  ];
+import "../styles/ats.css";
+
+function KeywordList({ title, items, kind, empty }) {
+
+  const Icon = kind === "success" ? CheckCircle2 : XCircle;
 
   return (
-    <div className="keywords-grid">
 
-      <div className="keyword-card">
+    <div className="keyword-card">
 
-        <h2>Matched Keywords</h2>
+      <h2>{title}</h2>
 
-        <div className="keyword-list">
+      <div className="keyword-list">
 
-          {foundKeywords.map((keyword) => (
-            <div
-              key={keyword}
-              className="keyword success"
-            >
-              <CheckCircle2 size={18} />
+        {items.length === 0 && <p className="empty-note">{empty}</p>}
 
-              <span>{keyword}</span>
-            </div>
-          ))}
-
-        </div>
-
-      </div>
-
-      <div className="keyword-card">
-
-        <h2>Missing Keywords</h2>
-
-        <div className="keyword-list">
-
-          {missingKeywords.map((keyword) => (
-            <div
-              key={keyword}
-              className="keyword danger"
-            >
-              <XCircle size={18} />
-
-              <span>{keyword}</span>
-            </div>
-          ))}
-
-        </div>
+        {items.map((keyword) => (
+          <div key={keyword} className={`keyword ${kind}`}>
+            <Icon size={18} />
+            <span>{keyword}</span>
+          </div>
+        ))}
 
       </div>
 
     </div>
+
   );
+
+}
+
+function KeywordSection() {
+
+  const { analysis } = useCareer();
+
+  const match = analysis.job_match;
+
+  if (!match.has_requirements) {
+    return (
+      <div className="keyword-card">
+        <h2>Keywords</h2>
+        <p className="empty-note">
+          We couldn't determine the required skills for this role, so
+          keyword matching was skipped.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+
+    <div className="keywords-grid">
+
+      <KeywordList
+        title="Matched Keywords"
+        items={match.matched_skills}
+        kind="success"
+        empty="None of the required skills were found yet."
+      />
+
+      <KeywordList
+        title="Missing Keywords"
+        items={match.missing_skills}
+        kind="danger"
+        empty="Great - no required skills are missing."
+      />
+
+    </div>
+
+  );
+
 }
 
 export default KeywordSection;

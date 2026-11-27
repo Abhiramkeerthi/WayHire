@@ -1,0 +1,119 @@
+/* ------------------------------------------------------------------
+   Theme tokens + global polish. Loaded LAST so it wins over page CSS.
+   ------------------------------------------------------------------ */
+:root{
+    color-scheme:light;
+    --page:#FFFFFF;
+    --bg:#F8FAFC;
+    --surface:#FFFFFF;
+    --surface-2:#F8FAFC;
+    --text:#111827;
+    --text-2:#374151;
+    --muted:#6B7280;
+    --border:#E5E7EB;
+    --primary:#4F46E5;
+    --accent:#4F46E5;
+    --accent-soft:#EEF2FF;
+    --accent-border:#C7D2FE;
+    --link:#2563EB;
+    --success:#16A34A;
+    --danger:#DC2626;
+    --ok-bg:#ECFDF5;   --ok-border:#BBF7D0;  --ok-text:#047857;
+    --warn-bg:#FFFBEB; --warn-text:#92400E;
+    --bad-bg:#FEF2F2;  --bad-border:#FECACA; --bad-text:#991B1B;
+}
+
+:root[data-theme="dark"]{
+    color-scheme:dark;
+    --page:#0B1020;
+    --bg:#0B1020;
+    --surface:#141B2E;
+    --surface-2:#1A2238;
+    --text:#F1F5F9;
+    --text-2:#CBD5E1;
+    --muted:#94A3B8;
+    --border:#2A3552;
+    --primary:#4F46E5;
+    --accent:#A5B4FC;
+    --accent-soft:#222A55;
+    --accent-border:#3E4A8F;
+    --link:#7DB3FF;
+    --success:#4ADE80;
+    --danger:#F87171;
+    --ok-bg:#0F2A20;   --ok-border:#1B5E3A;  --ok-text:#6EE7B7;
+    --warn-bg:#2E2410; --warn-text:#FCD34D;
+    --bad-bg:#2D1618;  --bad-border:#6B2A30; --bad-text:#FCA5A5;
+}
+
+body{ transition:background-color .25s ease, color .25s ease; -webkit-font-smoothing:antialiased; }
+
+::selection{ background:color-mix(in srgb, var(--primary) 30%, transparent); }
+
+/* visible keyboard focus everywhere */
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+
+/* inputs follow the theme */
+input, textarea, select{ color:var(--text); background-color:var(--surface); border-color:var(--border); }
+input::placeholder, textarea::placeholder{ color:var(--muted); opacity:.8; }
+
+/* gentle entrance for every page */
+@keyframes wh-rise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.layout-content > *, .hero > *{ animation:wh-rise .45s ease both; }
+
+/* cards: soft border, nicer hover */
+.card, .info-card, .target-card, .upload-box, .file-card{
+    border:1px solid var(--border);
+}
+.card:hover, .info-card:hover{ box-shadow:0 16px 36px rgba(79,70,229,.14); }
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .target-card{ box-shadow:none; }
+
+/* hero polish */
+.hero{ background:radial-gradient(1200px 420px at 50% -10%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%), linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%); }
+.hero-secondary{ text-decoration:none; color:var(--text); }
+.hero-secondary:hover{ transform:translateY(-3px); }
+
+/* footer */
+.site-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:22px 6%;
+    border-top:1px solid var(--border);
+    background:var(--surface);
+    color:var(--muted);
+    font-size:14px;
+}
+.footer-links{ display:flex; gap:22px; }
+.footer-links a{ color:var(--muted); text-decoration:none; font-weight:500; }
+.footer-links a:hover{ color:var(--accent); }
+
+.layout{ display:flex; flex-direction:column; }
+.layout-content{ flex:1; width:100%; }
+
+.upload-error{ text-align:center; margin:14px 0 0; }
+
+/* friendly scrollbars */
+*{ scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+
+/* narrow screens: stop the very large landing text overflowing */
+@media (max-width:700px){
+    .hero{ padding:60px 5%; }
+    .hero h1{ font-size:44px; }
+    .hero h3{ font-size:30px; }
+    .hero-description{ font-size:18px; }
+    .hero-buttons{ flex-direction:column; }
+    .feature-grid{ grid-template-columns:1fr; }
+    .layout-content{ padding:24px 16px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+/* brighter wordmark on dark backgrounds */
+[data-theme="dark"] .logo h2{ background:linear-gradient(135deg,#818CF8,#C4B5FD); -webkit-background-clip:text; background-clip:text; color:transparent; }

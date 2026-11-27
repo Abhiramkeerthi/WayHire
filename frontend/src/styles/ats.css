@@ -22,7 +22,7 @@
 
     font-weight:800;
 
-    color:#111827;
+    color:var(--text);
 
     margin-bottom:12px;
 
@@ -32,7 +32,7 @@
 
     font-size:20px;
 
-    color:#6B7280;
+    color:var(--muted);
 
 }
 
@@ -40,7 +40,7 @@
 
 .score-card{
 
-    background:white;
+    background:var(--surface);
 
     border-radius:22px;
 
@@ -48,7 +48,7 @@
 
     text-align:center;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     box-shadow:0 15px 35px rgba(0,0,0,.05);
 
@@ -60,7 +60,7 @@
 
     margin-bottom:30px;
 
-    color:#111827;
+    color:var(--text);
 
 }
 
@@ -78,7 +78,7 @@
     conic-gradient(
     #4F46E5 0deg,
     #7C3AED 313deg,
-    #E5E7EB 313deg
+    var(--border) 313deg
     );
 
     display:flex;
@@ -99,7 +99,7 @@
 
     height:145px;
 
-    background:white;
+    background:var(--surface);
 
     border-radius:50%;
 
@@ -117,7 +117,7 @@
 
     font-weight:800;
 
-    color:#111827;
+    color:var(--text);
 
 }
 
@@ -125,7 +125,7 @@
 
     margin-top:30px;
 
-    color:#6B7280;
+    color:var(--muted);
 
     font-size:18px;
 
@@ -151,13 +151,13 @@
 
 .keyword-card{
 
-    background:white;
+    background:var(--surface);
 
     border-radius:20px;
 
     padding:30px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
 }
 
@@ -195,7 +195,7 @@
 
 .success{
 
-    background:#DCFCE7;
+    background:var(--ok-bg);
 
     color:#15803D;
 
@@ -203,9 +203,9 @@
 
 .danger{
 
-    background:#FEE2E2;
+    background:var(--bad-bg);
 
-    color:#DC2626;
+    color:var(--danger);
 
 }
 
@@ -213,13 +213,13 @@
 
 .breakdown-card{
 
-    background:white;
+    background:var(--surface);
 
     border-radius:20px;
 
     padding:35px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     margin-bottom:35px;
 
@@ -255,7 +255,7 @@
 
     border-radius:999px;
 
-    background:#E5E7EB;
+    background:var(--border);
 
     overflow:hidden;
 
@@ -279,13 +279,13 @@
 
 .suggestions-card{
 
-    background:white;
+    background:var(--surface);
 
     border-radius:20px;
 
     padding:35px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
 }
 
@@ -315,7 +315,7 @@
 
 .bullet{
 
-    color:#4F46E5;
+    color:var(--accent);
 
     font-size:22px;
 
@@ -396,9 +396,9 @@ font-size:42px;
 
 .analysis-target{
 
-    background:white;
+    background:var(--surface);
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     border-radius:22px;
 
@@ -424,7 +424,7 @@ font-size:42px;
 
 .analysis-header svg{
 
-    color:#4F46E5;
+    color:var(--accent);
 
 }
 
@@ -434,7 +434,7 @@ font-size:42px;
 
     font-size:28px;
 
-    color:#111827;
+    color:var(--text);
 
 }
 
@@ -458,17 +458,17 @@ font-size:42px;
 
     padding:20px;
 
-    background:#F8FAFC;
+    background:var(--surface-2);
 
     border-radius:16px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
 }
 
 .analysis-item svg{
 
-    color:#4F46E5;
+    color:var(--accent);
 
     margin-top:3px;
 
@@ -480,7 +480,7 @@ font-size:42px;
 
     font-size:14px;
 
-    color:#6B7280;
+    color:var(--muted);
 
     margin-bottom:6px;
 
@@ -490,7 +490,7 @@ font-size:42px;
 
     margin:0;
 
-    color:#111827;
+    color:var(--text);
 
     font-size:18px;
 
@@ -506,7 +506,7 @@ font-size:42px;
 
     align-items:flex-start;
 
-    background:#EEF2FF;
+    background:var(--accent-soft);
 
     border-radius:18px;
 
@@ -520,7 +520,7 @@ font-size:42px;
 
 .summary-card svg{
 
-    color:#4F46E5;
+    color:var(--accent);
 
     flex-shrink:0;
 
@@ -538,7 +538,7 @@ font-size:42px;
 
     margin:0;
 
-    color:#6B7280;
+    color:var(--muted);
 
     line-height:1.7;
 
@@ -554,11 +554,11 @@ font-size:42px;
 
     padding:12px 22px;
 
-    background:#EEF2FF;
+    background:var(--accent-soft);
 
     border-radius:999px;
 
-    color:#4F46E5;
+    color:var(--accent);
 
     font-weight:700;
 
@@ -590,7 +590,7 @@ font-size:42px;
 
     gap:10px;
 
-    background:#F3F4F6;
+    background:var(--surface-2);
 
     border:none;
 
@@ -610,7 +610,7 @@ font-size:42px;
 
 .improve-btn:hover{
 
-    background:#E5E7EB;
+    background:var(--border);
 
 }
 

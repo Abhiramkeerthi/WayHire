@@ -7,11 +7,11 @@ import {
   Target,
 } from "lucide-react";
 
-import { useCareer } from "../context/CareerContext";
+import { useCareer } from "../context/careerStore";
 
 function InterviewHero() {
 
-  const { careerData } = useCareer();
+  const { careerData, analysis } = useCareer();
 
   return (
 
@@ -74,7 +74,9 @@ function InterviewHero() {
 
             <h3>
 
-              Intermediate
+              {analysis.interview_questions.some((q) => q.difficulty === "Hard")
+                ? "Advanced"
+                : "Intermediate"}
 
             </h3>
 
@@ -92,7 +94,7 @@ function InterviewHero() {
 
             <h3>
 
-              20 Minutes
+              {Math.max(5, analysis.interview_questions.length * 3)} Minutes
 
             </h3>
 

@@ -1,3 +1,5 @@
+import { useCareer } from "../context/careerStore";
+
 import "../styles/roadmap.css";
 
 import {
@@ -10,40 +12,16 @@ import {
 
 function RecommendedResources() {
 
-  // Dummy data for now.
-  // Backend will replace this later.
+  const { analysis } = useCareer();
 
-  const resources = [
+  const ICONS = {
+    videos: <PlayCircle size={24} />,
+    docs: <BookOpen size={24} />,
+    practice: <Monitor size={24} />,
+    articles: <Globe size={24} />,
+  };
 
-    {
-      icon: <PlayCircle size={24} />,
-      title: "Video Tutorials",
-      description:
-        "Curated video playlists recommended for your target career path.",
-    },
-
-    {
-      icon: <BookOpen size={24} />,
-      title: "Official Documentation",
-      description:
-        "Learn directly from trusted documentation and official learning resources.",
-    },
-
-    {
-      icon: <Monitor size={24} />,
-      title: "Practice Platforms",
-      description:
-        "Hands-on exercises and practical projects to strengthen your skills.",
-    },
-
-    {
-      icon: <Globe size={24} />,
-      title: "Articles & Blogs",
-      description:
-        "Industry blogs, career tips and best practices recommended by AI.",
-    },
-
-  ];
+  const resources = analysis.roadmap.resources;
 
   return (
 
@@ -59,9 +37,8 @@ function RecommendedResources() {
 
       <p>
 
-        These recommendations will become personalized once
-        your resume is analyzed against your selected role
-        and company.
+        Personalized to your top priority skill. These open
+        searches in a new tab.
 
       </p>
 
@@ -78,7 +55,7 @@ function RecommendedResources() {
 
               <div className="resource-icon">
 
-                {resource.icon}
+                {ICONS[resource.type]}
 
               </div>
 
@@ -94,13 +71,18 @@ function RecommendedResources() {
 
               </p>
 
-              <button className="resource-btn">
+              <a
+                className="resource-btn"
+                href={resource.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
 
                 Explore
 
                 <ExternalLink size={18} />
 
-              </button>
+              </a>
 
             </div>
 

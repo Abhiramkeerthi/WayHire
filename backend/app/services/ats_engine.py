@@ -1,41 +1,49 @@
 class ATSEngine:
+    """Deterministic ATS-style scoring of the parsed resume (each category 0-100)."""
+
+    WEIGHTS = {"formatting": 0.20, "content": 0.25, "skills": 0.30, "projects": 0.25}
 
     def calculate(self, profile, validation):
-
-        breakdown = {
-            "formatting": 20,
-            "sections": 20,
-            "skills": 20,
-            "projects": 20,
-            "readability": 20
-        }
-
+        resume = profile.resume
         warnings = []
 
-        resume = profile.resume
+        # Formatting / parseability
+        formatting = 100
+        formatting -= 40 * len(validation.get("errors", []))
+        formatting -= 20 * len(validation.get("warnings", []))
+        formatting = max(formatting, 0)
 
+        # Content sections
+        content = 0
+        if resume.get("experience"):
+            content += 45
+        else:
+            warnings.append("No work experience or internships detected.")
+        if resume.get("education"):
+            content += 35
+        else:
+            warnings.append("Education section missing.")
+        if resume.get("certifications"):
+            content += 20
+
+        # Skills (10+ skills = full marks)
+        skills = min(100, len(resume.get("skills", [])) * 10)
         if not resume.get("skills"):
-            breakdown["skills"] -= 10
             warnings.append("No skills section detected.")
+        elif len(resume["skills"]) < 5:
+            warnings.append("Very few skills listed.")
 
+        # Projects (3+ projects = full marks)
+        projects = min(100, len(resume.get("projects", [])) * 35)
         if not resume.get("projects"):
-            breakdown["projects"] -= 10
             warnings.append("No projects detected.")
 
-        if not resume.get("education"):
-            breakdown["sections"] -= 5
-            warnings.append("Education section missing.")
-
-        if validation.get("warnings"):
-            breakdown["formatting"] -= min(
-                10,
-                len(validation["warnings"]) * 2
-            )
-
-        overall = sum(breakdown.values())
-
-        return {
-            "overall_score": overall,
-            "breakdown": breakdown,
-            "warnings": warnings
+        breakdown = {
+            "formatting": formatting,
+            "content": content,
+            "skills": skills,
+            "projects": projects,
         }
+        overall = round(sum(breakdown[k] * w for k, w in self.WEIGHTS.items()))
+
+        return {"overall_score": overall, "breakdown": breakdown, "warnings": warnings}

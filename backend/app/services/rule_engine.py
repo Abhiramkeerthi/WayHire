@@ -1,49 +1,18 @@
-def run_rules(resume):
-
-    score = 100
-
+def run_rules(resume, ats):
+    """Rule based signal: the deterministic ATS score plus profile-link warnings."""
     warnings = []
-
     penalties = []
 
-    if not resume.get("email"):
-
-        score -= 5
-
-        penalties.append("Email missing")
-
-    if not resume.get("phone"):
-
-        score -= 5
-
-        penalties.append("Phone number missing")
-
-    if len(resume.get("projects", [])) == 0:
-
-        score -= 15
-
-        penalties.append("No projects found")
-
-    if len(resume.get("skills", [])) < 5:
-
-        score -= 10
-
-        penalties.append("Very few skills detected")
-
     if not resume.get("github"):
-
         warnings.append("GitHub profile not found")
-
     if not resume.get("linkedin"):
-
         warnings.append("LinkedIn profile not found")
 
+    for issue in ats.get("warnings", []):
+        penalties.append(issue)
+
     return {
-
-        "rule_score": max(score, 0),
-
+        "rule_score": ats["overall_score"],
         "warnings": warnings,
-
-        "penalties": penalties
-
+        "penalties": penalties,
     }

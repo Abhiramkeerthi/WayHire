@@ -4,9 +4,9 @@ body{
 
     font-family:'Poppins',sans-serif;
 
-    background:#ffffff;
+    background:var(--page);
 
-    color:#111827;
+    color:var(--text);
 
 }
 

@@ -15,7 +15,7 @@ function Interview(){
 
         <Layout>
 
-            <ProgressTracker current={3}/>
+            <ProgressTracker current={4}/>
 
             <div className="interview-page">
 

@@ -2,7 +2,7 @@
 
     padding:120px 10%;
 
-    background:#F8FAFC;
+    background:var(--surface-2);
 
 }
 
@@ -10,7 +10,7 @@
 
     text-align:center;
 
-    color:#4F46E5;
+    color:var(--accent);
 
     font-weight:700;
 
@@ -30,7 +30,7 @@
 
     font-weight:800;
 
-    color:#111827;
+    color:var(--text);
 
     max-width:900px;
 
@@ -54,7 +54,7 @@
 
 .card{
 
-    background:white;
+    background:var(--surface);
 
     border-radius:22px;
 
@@ -62,7 +62,7 @@
 
     transition:.35s;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     box-shadow:
 
@@ -78,13 +78,13 @@
 
     0 20px 45px rgba(79,70,229,.15);
 
-    border-color:#4F46E5;
+    border-color:var(--accent);
 
 }
 
 .feature-icon{
 
-    color:#4F46E5;
+    color:var(--accent);
 
     margin-bottom:22px;
 
@@ -96,7 +96,7 @@
 
     font-weight:700;
 
-    color:#111827;
+    color:var(--text);
 
     margin-bottom:18px;
 
@@ -104,7 +104,7 @@
 
 .card p{
 
-    color:#6B7280;
+    color:var(--muted);
 
     font-size:19px;
 

@@ -60,7 +60,7 @@
 
     font-weight:800;
 
-    color:#111827;
+    color:var(--text);
 
     margin-bottom:12px;
 
@@ -72,7 +72,7 @@
 
     margin:auto;
 
-    color:#6B7280;
+    color:var(--muted);
 
     line-height:1.8;
 
@@ -88,7 +88,7 @@
 
     margin-top:45px;
 
-    background:white;
+    background:var(--surface);
 
     border-radius:28px;
 
@@ -96,7 +96,7 @@
 
     text-align:center;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     box-shadow:0 20px 45px rgba(0,0,0,.05);
 
@@ -122,7 +122,7 @@
     conic-gradient(
         #4F46E5 0deg,
         #7C3AED 328deg,
-        #E5E7EB 328deg
+        var(--border) 328deg
     );
 
     position:relative;
@@ -141,7 +141,7 @@
 
     border-radius:50%;
 
-    background:white;
+    background:var(--surface);
 
 }
 
@@ -155,7 +155,7 @@
 
     font-weight:800;
 
-    color:#111827;
+    color:var(--text);
 
 }
 
@@ -165,7 +165,7 @@
 
     font-size:34px;
 
-    color:#111827;
+    color:var(--text);
 
 }
 
@@ -175,7 +175,7 @@
 
     margin:18px auto 0;
 
-    color:#6B7280;
+    color:var(--muted);
 
     line-height:1.8;
 
@@ -201,13 +201,13 @@
 
 .report-card{
 
-    background:white;
+    background:var(--surface);
 
     border-radius:20px;
 
     padding:28px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     text-align:center;
 
@@ -227,7 +227,7 @@
 
 .report-card svg{
 
-    color:#4F46E5;
+    color:var(--accent);
 
     margin-bottom:15px;
 
@@ -237,7 +237,7 @@
 
     display:block;
 
-    color:#6B7280;
+    color:var(--muted);
 
     margin-bottom:8px;
 
@@ -247,7 +247,7 @@
 
     font-size:34px;
 
-    color:#111827;
+    color:var(--text);
 
 }
 /* ===========================================
@@ -269,13 +269,13 @@
 .strength-card,
 .weakness-card{
 
-    background:white;
+    background:var(--surface);
 
     border-radius:24px;
 
     padding:35px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     box-shadow:0 15px 35px rgba(0,0,0,.05);
 
@@ -295,13 +295,13 @@
 
 .analysis-title svg{
 
-    color:#4F46E5;
+    color:var(--accent);
 
 }
 
 .analysis-title h2{
 
-    color:#111827;
+    color:var(--text);
 
     font-size:28px;
 
@@ -341,19 +341,19 @@
 
 .success-item{
 
-    background:#ECFDF5;
+    background:var(--ok-bg);
 
 }
 
 .success-item svg{
 
-    color:#16A34A;
+    color:var(--success);
 
 }
 
 .success-item span{
 
-    color:#166534;
+    color:var(--ok-text);
 
     font-weight:600;
 
@@ -363,7 +363,7 @@
 
 .warning-item{
 
-    background:#FEF3C7;
+    background:var(--warn-bg);
 
 }
 
@@ -375,7 +375,7 @@
 
 .warning-item span{
 
-    color:#92400E;
+    color:var(--warn-text);
 
     font-weight:600;
 
@@ -391,13 +391,13 @@
 
     margin-top:45px;
 
-    background:white;
+    background:var(--surface);
 
     border-radius:26px;
 
     padding:40px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     box-shadow:0 18px 40px rgba(0,0,0,.05);
 
@@ -445,13 +445,13 @@
 
     font-size:30px;
 
-    color:#111827;
+    color:var(--text);
 
 }
 
 .advice-header span{
 
-    color:#6B7280;
+    color:var(--muted);
 
     font-size:16px;
 
@@ -459,7 +459,7 @@
 
 .advice-message{
 
-    background:#EEF2FF;
+    background:var(--accent-soft);
 
     border-radius:18px;
 
@@ -477,7 +477,7 @@
 
 .advice-message svg{
 
-    color:#4F46E5;
+    color:var(--accent);
 
     flex-shrink:0;
 
@@ -487,7 +487,7 @@
 
     margin:0;
 
-    color:#374151;
+    color:var(--text-2);
 
     font-size:18px;
 
@@ -507,13 +507,13 @@
 
 .advice-box{
 
-    background:#F9FAFB;
+    background:var(--surface-2);
 
     border-radius:18px;
 
     padding:28px;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     transition:.3s;
 
@@ -529,7 +529,7 @@
 
 .advice-box svg{
 
-    color:#4F46E5;
+    color:var(--accent);
 
     margin-bottom:18px;
 
@@ -539,7 +539,7 @@
 
     margin-bottom:12px;
 
-    color:#111827;
+    color:var(--text);
 
     font-size:22px;
 
@@ -547,7 +547,7 @@
 
 .advice-box p{
 
-    color:#6B7280;
+    color:var(--muted);
 
     line-height:1.7;
 
@@ -560,7 +560,7 @@
 
     margin-top:50px;
 
-    background:white;
+    background:var(--surface);
 
     border-radius:28px;
 
@@ -568,7 +568,7 @@
 
     text-align:center;
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     box-shadow:0 20px 45px rgba(0,0,0,.05);
 
@@ -578,7 +578,7 @@
 
     font-size:34px;
 
-    color:#111827;
+    color:var(--text);
 
     margin-bottom:12px;
 
@@ -590,7 +590,7 @@
 
     margin:0 auto 35px;
 
-    color:#6B7280;
+    color:var(--muted);
 
     line-height:1.8;
 
@@ -654,9 +654,9 @@
 
 .secondary-action{
 
-    background:#F9FAFB;
+    background:var(--surface-2);
 
-    border:1px solid #E5E7EB;
+    border:1px solid var(--border);
 
     border-radius:18px;
 
@@ -676,7 +676,7 @@
 
     font-weight:700;
 
-    color:#111827;
+    color:var(--text);
 
     transition:.3s;
 
@@ -684,11 +684,11 @@
 
 .secondary-action:hover{
 
-    background:#EEF2FF;
+    background:var(--accent-soft);
 
-    border-color:#4F46E5;
+    border-color:var(--accent);
 
-    color:#4F46E5;
+    color:var(--accent);
 
     transform:translateY(-4px);
 

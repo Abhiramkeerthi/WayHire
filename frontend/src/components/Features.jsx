@@ -9,7 +9,7 @@ import {
 
 function Features() {
   return (
-    <section className="features">
+    <section className="features" id="features">
 
       <p className="section-tag">
         WHY WAYHIRE?

@@ -1,3 +1,5 @@
+import { useCareer } from "../context/careerStore";
+
 import "../styles/roadmap.css";
 
 import {
@@ -9,60 +11,9 @@ import {
 
 function WeeklyRoadmap() {
 
-  // Dummy data for now.
-  // Backend will generate this later.
+  const { analysis } = useCareer();
 
-  const roadmap = [
-
-    {
-      week: "Week 1",
-      title: "Strengthen Your Foundation",
-      hours: "6-8 hrs",
-      difficulty: "Easy",
-      tasks: [
-        "Improve Resume",
-        "Learn Git & GitHub",
-        "Understand Core Concepts",
-      ],
-    },
-
-    {
-      week: "Week 2",
-      title: "Build Practical Skills",
-      hours: "8-10 hrs",
-      difficulty: "Medium",
-      tasks: [
-        "Complete Mini Project",
-        "Practice Required Tools",
-        "Update Portfolio",
-      ],
-    },
-
-    {
-      week: "Week 3",
-      title: "Interview Preparation",
-      hours: "8 hrs",
-      difficulty: "Medium",
-      tasks: [
-        "Technical Questions",
-        "Behavioral Questions",
-        "Mock Interview",
-      ],
-    },
-
-    {
-      week: "Week 4",
-      title: "Application Readiness",
-      hours: "5 hrs",
-      difficulty: "Easy",
-      tasks: [
-        "Optimize LinkedIn",
-        "Resume Review",
-        "Start Applying",
-      ],
-    },
-
-  ];
+  const roadmap = analysis.roadmap.weekly_plan;
 
   return (
 

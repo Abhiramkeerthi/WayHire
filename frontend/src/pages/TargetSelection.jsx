@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
 import Layout from "../components/Layout";
 import ProgressTracker from "../components/ProgressTracker";
 
-import { useCareer } from "../context/CareerContext";
+import { useCareer } from "../context/careerStore";
 
 import "../styles/target.css";
 
@@ -17,25 +17,35 @@ import {
 
 function TargetSelection() {
 
+  const navigate = useNavigate();
+
   const { careerData, setCareerData } = useCareer();
 
   const [role, setRole] = useState(careerData.role);
   const [company, setCompany] = useState(careerData.company);
   const [jobDescription, setJobDescription] = useState(careerData.jobDescription);
+  const [error, setError] = useState("");
+
+  // No resume in memory (e.g. page was reloaded) -> start from the upload step.
+  if (!careerData.resume) {
+    return <Navigate to="/upload" replace />;
+  }
 
   const handleContinue = () => {
 
+    if (!role.trim()) {
+      setError("Please enter your target role to continue.");
+      return;
+    }
+
     setCareerData({
-
       ...careerData,
-
-      role,
-
-      company,
-
+      role: role.trim(),
+      company: company.trim(),
       jobDescription
-
     });
+
+    navigate("/loading");
 
   };
 
@@ -43,7 +53,7 @@ function TargetSelection() {
 
     <Layout>
 
-      <ProgressTracker current={0}/>
+      <ProgressTracker current={1}/>
 
       <div className="target-page">
 
@@ -74,11 +84,17 @@ function TargetSelection() {
 
               value={role}
 
-              onChange={(e)=>setRole(e.target.value)}
+              onChange={(e)=>{ setRole(e.target.value); setError(""); }}
 
               placeholder="Software Engineer, SAP Consultant, HR Executive..."
 
             />
+
+            {error && (
+              <small role="alert" style={{ color: "var(--danger)" }}>
+                {error}
+              </small>
+            )}
 
           </div>
 
@@ -130,9 +146,9 @@ function TargetSelection() {
 
           </div>
 
-          <Link
+          <button
 
-            to="/loading"
+            type="button"
 
             onClick={handleContinue}
 
@@ -144,7 +160,7 @@ function TargetSelection() {
 
             <ArrowRight size={18}/>
 
-          </Link>
+          </button>
 
         </div>
 

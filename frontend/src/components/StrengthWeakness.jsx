@@ -1,3 +1,6 @@
+import { useCareer } from "../context/careerStore";
+import { summarizeInterview } from "../utils/interview";
+
 import "../styles/finalreport.css";
 
 import {
@@ -9,32 +12,18 @@ import {
 
 function StrengthWeakness(){
 
+    const { analysis, interviewAnswers } = useCareer();
+
+    const interview = summarizeInterview(interviewAnswers);
+
     const strengths=[
-
-        "Strong communication skills",
-
-        "Well structured resume",
-
-        "Relevant academic projects",
-
-        "Good ATS compatibility",
-
-        "Clear career direction"
-
+        ...analysis.ats.strengths,
+        ...(interview ? interview.answers.flatMap((a)=>a.evaluation.strengths).slice(0,2) : []),
     ];
 
     const improvements=[
-
-        "Gain more practical experience",
-
-        "Strengthen role-specific skills",
-
-        "Quantify achievements",
-
-        "Improve interview confidence",
-
-        "Build another portfolio project"
-
+        ...analysis.ats.weaknesses,
+        ...(interview ? interview.answers.flatMap((a)=>a.evaluation.improvements).slice(0,2) : []),
     ];
 
     return(
@@ -54,6 +43,14 @@ function StrengthWeakness(){
                     </h2>
 
                 </div>
+
+                {
+
+                    strengths.length === 0 && (
+                        <p className="empty-note">No strengths identified yet.</p>
+                    )
+
+                }
 
                 {
 
@@ -93,6 +90,14 @@ function StrengthWeakness(){
                     </h2>
 
                 </div>
+
+                {
+
+                    improvements.length === 0 && (
+                        <p className="empty-note">Nothing major to improve - great work.</p>
+                    )
+
+                }
 
                 {
 

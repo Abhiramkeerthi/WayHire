@@ -13,7 +13,7 @@ function ATSReport() {
   return (
     <Layout>
 
-      <ProgressTracker current={1} />
+      <ProgressTracker current={2} />
 
       <div className="ats-page">
 

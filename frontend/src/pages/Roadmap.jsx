@@ -7,17 +7,28 @@ import WeeklyRoadmap from "../components/WeeklyRoadmap";
 import RecommendedResources from "../components/RecommendedResources";
 
 import { Link } from "react-router-dom";
+
+import { useCareer } from "../context/careerStore";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 import "../styles/roadmap.css";
 
 function Roadmap() {
 
+  const { analysis } = useCareer();
+
+  const overall = analysis.scores.overall;
+
+  const tips = analysis.recommendations
+    .slice(0, 4)
+    .map((item) => item.title)
+    .filter(Boolean);
+
   return (
 
     <Layout>
 
-      <ProgressTracker current={2} />
+      <ProgressTracker current={3} />
 
       <div className="roadmap-page">
 
@@ -48,21 +59,16 @@ function Roadmap() {
 
           <ul>
 
-            <li>
-              Focus on strengthening your missing skills first.
-            </li>
-
-            <li>
-              Improve your resume using the ATS suggestions.
-            </li>
-
-            <li>
-              Complete at least one strong portfolio project.
-            </li>
-
-            <li>
-              Practice mock interviews before applying.
-            </li>
+            {(tips.length > 0
+              ? tips
+              : [
+                  "Focus on strengthening your missing skills first.",
+                  "Complete at least one strong portfolio project.",
+                  "Practice mock interviews before applying.",
+                ]
+            ).map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
 
           </ul>
 
@@ -70,13 +76,15 @@ function Roadmap() {
 
             <span>
 
-              Estimated Improvement
+              Readiness Target
 
             </span>
 
             <h3>
 
-              67% → 87%
+              {overall >= 80
+                ? `${overall}% - above the 80% bar`
+                : `${overall}% → 80%+`}
 
             </h3>
 

@@ -1,5 +1,3 @@
-import "../styles/ats.css";
-
 import {
   Lightbulb,
   ArrowRight,
@@ -7,17 +5,19 @@ import {
 
 import { Link } from "react-router-dom";
 
+import { useCareer } from "../context/careerStore";
+
+import "../styles/ats.css";
+
 function Suggestions() {
-  const suggestions = [
-    "Add measurable achievements using numbers and percentages.",
-    "Include Docker and AWS to improve ATS compatibility.",
-    "Mention REST APIs and backend technologies.",
-    "Strengthen your professional summary with role-specific keywords.",
-    "Add certifications or relevant online courses.",
-  ];
+
+  const { analysis } = useCareer();
+
+  const suggestions = analysis.suggestions;
 
   return (
-    <div className="suggestions-card">
+
+    <div className="suggestions-card" id="ai-recommendations">
 
       <h2>
         <Lightbulb size={28} />
@@ -25,6 +25,10 @@ function Suggestions() {
       </h2>
 
       <div className="suggestion-list">
+
+        {suggestions.length === 0 && (
+          <p className="empty-note">No recommendations - your resume looks solid.</p>
+        )}
 
         {suggestions.map((item, index) => (
           <div
@@ -49,7 +53,9 @@ function Suggestions() {
       </Link>
 
     </div>
+
   );
+
 }
 
 export default Suggestions;

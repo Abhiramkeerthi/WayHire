@@ -7,7 +7,7 @@ import {
   FileText,
 } from "lucide-react";
 
-import { useCareer } from "../context/CareerContext";
+import { useCareer } from "../context/careerStore";
 
 function AnalysisTarget() {
 

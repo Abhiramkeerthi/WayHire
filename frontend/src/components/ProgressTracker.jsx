@@ -14,7 +14,7 @@ function ProgressTracker({ current }) {
 
         {
             title:"Target",
-            path:"/career-target"
+            path:"/target"
         },
 
         {

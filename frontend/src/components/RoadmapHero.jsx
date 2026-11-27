@@ -2,15 +2,13 @@ import "../styles/roadmap.css";
 
 import { Target, Briefcase, Building2, TrendingUp } from "lucide-react";
 
-import { useCareer } from "../context/CareerContext";
+import { useCareer } from "../context/careerStore";
 
 function RoadmapHero() {
 
-  const { careerData } = useCareer();
+  const { careerData, analysis } = useCareer();
 
-  // Dummy for now.
-  // Later comes from backend.
-  const matchScore = 87;
+  const matchScore = analysis.scores.overall;
 
   return (
 

@@ -8,7 +8,27 @@ import {
     Mic,
 } from "lucide-react";
 
+import { useCareer } from "../context/careerStore";
+import { readinessLabel, summarizeInterview } from "../utils/interview";
+
+function formatScore(value){
+
+    return value === null || value === undefined ? "—" : `${value}%`;
+
+}
+
 function CareerSummary(){
+
+    const { analysis, interviewAnswers } = useCareer();
+
+    const interview = summarizeInterview(interviewAnswers);
+
+    const resumeScore = analysis.scores.overall;
+
+    // The interview only counts once the candidate actually took it.
+    const finalScore = interview
+        ? Math.round(resumeScore * 0.7 + interview.overall * 0.3)
+        : resumeScore;
 
     return(
 
@@ -31,8 +51,8 @@ function CareerSummary(){
                 <p>
 
                     Here's your complete AI evaluation based on
-                    your resume, ATS compatibility and interview
-                    performance.
+                    your resume, ATS compatibility
+                    {interview ? " and interview performance." : "."}
 
                 </p>
 
@@ -44,7 +64,7 @@ function CareerSummary(){
 
                     <span>
 
-                        91%
+                        {finalScore}%
 
                     </span>
 
@@ -52,17 +72,23 @@ function CareerSummary(){
 
                 <h2>
 
-                    Excellent Candidate
+                    {readinessLabel(finalScore)}
 
                 </h2>
 
                 <p>
 
-                    Your profile is highly competitive for your
-                    selected opportunity. Continue improving the
-                    highlighted skills to maximize your chances.
+                    {analysis.summary ||
+                        "Continue improving the highlighted skills to maximize your chances."}
 
                 </p>
+
+                {!interview && (
+                    <p className="report-note">
+                        Complete the mock interview to include interview
+                        performance in this score.
+                    </p>
+                )}
 
             </div>
 
@@ -74,7 +100,7 @@ function CareerSummary(){
 
                     <span>Resume Score</span>
 
-                    <h3>89%</h3>
+                    <h3>{formatScore(analysis.scores.ats)}</h3>
 
                 </div>
 
@@ -82,9 +108,9 @@ function CareerSummary(){
 
                     <BadgeCheck size={28}/>
 
-                    <span>ATS Match</span>
+                    <span>Job Match</span>
 
-                    <h3>90%</h3>
+                    <h3>{formatScore(analysis.scores.job_match)}</h3>
 
                 </div>
 
@@ -94,7 +120,7 @@ function CareerSummary(){
 
                     <span>Interview</span>
 
-                    <h3>93%</h3>
+                    <h3>{formatScore(interview?.overall)}</h3>
 
                 </div>
 
@@ -104,7 +130,7 @@ function CareerSummary(){
 
                     <span>Communication</span>
 
-                    <h3>95%</h3>
+                    <h3>{formatScore(interview?.communication)}</h3>
 
                 </div>
 

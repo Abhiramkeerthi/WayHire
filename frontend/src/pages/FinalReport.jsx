@@ -14,7 +14,7 @@ function FinalReport(){
 
         <Layout>
 
-            <ProgressTracker current={4}/>
+            <ProgressTracker current={5}/>
 
             <div className="final-page">
 

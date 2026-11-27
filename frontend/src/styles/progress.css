@@ -44,11 +44,11 @@
 
     align-items:center;
 
-    background:white;
+    background:var(--surface);
 
-    border:2px solid #D1D5DB;
+    border:2px solid var(--border);
 
-    color:#6B7280;
+    color:var(--muted);
 
     font-size:18px;
 
@@ -84,7 +84,7 @@
 
 .progress-step.done{
 
-    background:#16A34A;
+    background:var(--success);
 
     border:none;
 
@@ -100,7 +100,7 @@
 
     font-weight:600;
 
-    color:#374151;
+    color:var(--text-2);
 
     text-align:center;
 
@@ -118,7 +118,7 @@
 
     height:4px;
 
-    background:#E5E7EB;
+    background:var(--border);
 
     z-index:1;
 

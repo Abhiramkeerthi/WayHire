@@ -1,35 +1,18 @@
+import { useCareer } from "../context/careerStore";
+
 import "../styles/ats.css";
 
-const data = [
-  {
-    title: "Formatting",
-    score: 92,
-  },
-  {
-    title: "Keywords",
-    score: 84,
-  },
-  {
-    title: "Projects",
-    score: 91,
-  },
-  {
-    title: "Skills",
-    score: 76,
-  },
-  {
-    title: "Experience",
-    score: 82,
-  },
-];
-
 function ATSBreakdown() {
+
+  const { analysis } = useCareer();
+
   return (
+
     <div className="breakdown-card">
 
       <h2>Resume Analysis Breakdown</h2>
 
-      {data.map((item) => (
+      {analysis.scores.breakdown.map((item) => (
 
         <div
           className="breakdown-row"
@@ -60,7 +43,9 @@ function ATSBreakdown() {
       ))}
 
     </div>
+
   );
+
 }
 
 export default ATSBreakdown;

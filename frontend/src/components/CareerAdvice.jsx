@@ -1,3 +1,5 @@
+import { useCareer } from "../context/careerStore";
+
 import "../styles/finalreport.css";
 
 import {
@@ -9,6 +11,19 @@ import {
 } from "lucide-react";
 
 function CareerAdvice(){
+
+    const { analysis } = useCareer();
+
+    const advice = analysis.career_advice;
+
+    const overall = analysis.scores.overall;
+
+    const readiness =
+        overall >= 80
+            ? "You are ready to start applying. Keep practising interviews as you apply."
+            : overall >= 60
+                ? "You are almost ready. Address the highlighted improvements, then start applying."
+                : "Work through your roadmap and strengthen your resume before applying widely.";
 
     return(
 
@@ -46,16 +61,8 @@ function CareerAdvice(){
 
                 <p>
 
-                    Based on your resume, ATS analysis and interview
-                    performance, you are close to being ready for
-                    entry-level opportunities in your chosen field.
-
-                    Before applying, strengthen your role-specific
-                    knowledge, improve practical experience and
-                    continue practicing interviews.
-
-                    Your communication is already one of your
-                    strongest qualities.
+                    {advice.text ||
+                        "Strengthen your role-specific knowledge, improve practical experience and keep practising interviews."}
 
                 </p>
 
@@ -75,7 +82,9 @@ function CareerAdvice(){
 
                     <p>
 
-                        Entry-Level • Associate • Graduate Programs
+                        {advice.recommended_roles.length > 0
+                            ? advice.recommended_roles.join(" • ")
+                            : "Entry-Level • Associate • Graduate Programs"}
 
                     </p>
 
@@ -93,8 +102,8 @@ function CareerAdvice(){
 
                     <p>
 
-                        Focus on strengthening your missing skills
-                        through practical projects.
+                        {advice.next_goal ||
+                            "Focus on strengthening your missing skills through practical projects."}
 
                     </p>
 
@@ -112,8 +121,7 @@ function CareerAdvice(){
 
                     <p>
 
-                        You're almost ready to begin applying after
-                        addressing the highlighted improvements.
+                        {readiness}
 
                     </p>
 

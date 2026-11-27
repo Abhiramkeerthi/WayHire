@@ -1,53 +1,38 @@
 from app.models.candidate_profile import CandidateProfile
-from app.services.resume_service import build_resume_object
 
 
-def build_candidate_profile(resume_text):
+def _as_list(value):
+    if isinstance(value, list):
+        return value
+    if value in (None, ""):
+        return []
+    return [value]
 
-    resume = build_resume_object(resume_text)
 
-    profile = CandidateProfile(
+def build_candidate_profile(resume: dict) -> CandidateProfile:
+    """Turn the AI-parsed resume dict into a CandidateProfile (tolerates missing keys)."""
+    skills = [s for s in _as_list(resume.get("skills")) if isinstance(s, str) and s.strip()]
 
+    return CandidateProfile(
         identity={
-
-            "name":resume.get("name"),
-
-            "email":resume.get("email"),
-
-            "phone":resume.get("phone")
-
+            "name": resume.get("name"),
+            "email": resume.get("email"),
+            "phone": resume.get("phone"),
         },
-
         online_presence={
-
-            "github":resume.get("github"),
-
-            "linkedin":resume.get("linkedin"),
-
-            "leetcode":resume.get("leetcode"),
-
-            "portfolio":resume.get("portfolio"),
-
-            "kaggle":resume.get("kaggle")
-
+            key: resume.get(key)
+            for key in ("github", "linkedin", "leetcode", "portfolio", "kaggle")
         },
-
         resume={
-
-            "skills":resume.get("skills",[]),
-
-            "projects":resume.get("projects",[]),
-
-            "experience":resume.get("experience",[]),
-
-            "education":resume.get("education",[]),
-
-            "certifications":resume.get("certifications",[])
-
+            "skills": skills,
+            "projects": _as_list(resume.get("projects")),
+            "experience": _as_list(resume.get("experience")),
+            "education": _as_list(resume.get("education")),
+            "certifications": _as_list(resume.get("certifications")),
+            "email": resume.get("email"),
+            "phone": resume.get("phone"),
+            "github": resume.get("github"),
+            "linkedin": resume.get("linkedin"),
         },
-
-        links=resume.get("links",[])
-
+        links=[l for l in _as_list(resume.get("links")) if isinstance(l, str)],
     )
-
-    return profile
